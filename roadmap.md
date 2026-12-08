@@ -7,4 +7,4 @@
 - [ ] Validar pedidos reais: sessão indisponível para a conta solicitante; aguardando login na prévia. Os 12 testes de catálogo e regras de segurança passaram, mas não confirmam pagamento ou processamento real. Bling não possui credenciais configuradas.
 - [ ] Revisar os avisos críticos com análise atualizada do código salvo antes de publicar o Pão Sueco.
 - [x] Capa de Natal: trocar a foto da capa pela foto enviada pela cliente e voltar à original automaticamente na data escolhida.
-- [ ] Ajustar entregas, retiradas e pedidos para o recesso: aguardando confirmação da última data antes das férias e se o site aceitará pedidos para 11/01 em diante ou pausará todas as compras.
+- [x] Ajustar o recesso: entregas até 18/12; retiradas até 23/12 e em 26, 27 e 28/12; pedidos durante as férias somente para 11/01 em diante.

@@ -13,17 +13,7 @@ import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { useCartStore } from "@/stores/cartStore";
 import { GIFT_WRAP_OPTIONS, GIFT_WRAP_VARIANT_IDS, buildGiftWrapCartItem } from "@/lib/giftWrap";
-
-const WEEKDAY_SLOTS = ["11h às 13h", "13h às 17h30"];
-const SATURDAY_SLOTS = ["11h às 13h"];
-
-function slotsForDate(date: Date | null): string[] {
-  if (!date) return [];
-  const dow = date.getDay();
-  if (dow === 0) return [];
-  if (dow === 6) return SATURDAY_SLOTS;
-  return WEEKDAY_SLOTS;
-}
+import { fulfillmentHelpText, getFulfillmentSlots, getFulfillmentWindow, isFulfillmentDateDisabled } from "@/lib/fulfillmentAvailability";
 
 function parseISODate(s: string | null): Date | null {
   if (!s) return null;
@@ -69,28 +59,22 @@ export function CartDrawer() {
 
   useEffect(() => { if (!isOpen) setStep(1); }, [isOpen]);
 
-  const { minDate, maxDate } = useMemo(() => {
-    const now = new Date();
-    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    const max = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 14);
-    return { minDate: tomorrow, maxDate: max };
-  }, []);
+  const availabilityMethod = fulfillmentMethod ?? "entrega";
+  const { minDate, maxDate, phase } = useMemo(() => getFulfillmentWindow(availabilityMethod), [availabilityMethod]);
 
   const selectedDate = parseISODate(fulfillmentDate);
-  const availableSlots = slotsForDate(selectedDate);
+  const isDateDisabled = (d: Date) => isFulfillmentDateDisabled(d, availabilityMethod, minDate, maxDate);
+  const isSelectedDateValid = !!selectedDate && !isDateDisabled(selectedDate);
+  const availableSlots = isSelectedDateValid ? getFulfillmentSlots(selectedDate, availabilityMethod) : [];
 
-  const isDateDisabled = (d: Date) => {
-    const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    if (day < minDate) return true;
-    if (day > maxDate) return true;
-    if (day.getDay() === 0) return true;
-    return false;
-  };
+  useEffect(() => {
+    if (selectedDate && isDateDisabled(selectedDate)) setFulfillmentDate(null);
+  }, [fulfillmentDate, minDate, maxDate, setFulfillmentDate]);
 
   const canCheckout =
     visibleItems.length > 0 &&
     !!fulfillmentMethod &&
-    !!fulfillmentDate &&
+    isSelectedDateValid &&
     !!fulfillmentTime &&
     !isLoading &&
     !isSyncing;
@@ -336,9 +320,9 @@ export function CartDrawer() {
                   <Label className="font-serif text-base">Data</Label>
                   <Popover>
                     <PopoverTrigger asChild>
-                      <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !selectedDate && "text-muted-foreground")}>
+                      <Button variant="outline" disabled={!fulfillmentMethod} className={cn("w-full justify-start text-left font-normal", !selectedDate && "text-muted-foreground")}>
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {selectedDate ? format(selectedDate, "EEEE, dd 'de' MMMM", { locale: ptBR }) : "Escolha uma data"}
+                        {selectedDate ? format(selectedDate, "EEEE, dd 'de' MMMM", { locale: ptBR }) : fulfillmentMethod ? "Escolha uma data" : "Escolha o método acima"}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0" align="start">
@@ -356,7 +340,9 @@ export function CartDrawer() {
                       />
                     </PopoverContent>
                   </Popover>
-                  <p className="text-xs text-muted-foreground">A partir de amanhã, até 14 dias. Domingo indisponível.</p>
+                  <p className="text-xs text-muted-foreground">
+                    {fulfillmentMethod ? fulfillmentHelpText(phase, fulfillmentMethod) : "Escolha entrega ou retirada para ver as datas disponíveis."}
+                  </p>
                 </div>
 
                 {selectedDate && (
