@@ -5,7 +5,6 @@ export const PRESENTES_EMPORIO_TITULO = "Presentes e Empório";
 export const gruposPresentesEmporio = [
   { categoria: "presentes", label: "Presentes", ids: [
     "gid://shopify/Product/15449550061613",
-    "gid://shopify/Product/15447043538989",
     "gid://shopify/Product/15449731956781",
     "gid://shopify/Product/15449741230125",
     "gid://shopify/Product/15449747652653",

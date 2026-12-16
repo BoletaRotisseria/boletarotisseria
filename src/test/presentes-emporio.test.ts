@@ -4,9 +4,17 @@ import type { ShopifyProduct } from "@/lib/shopify";
 
 describe("Seleção da planilha Presentes e Empório", () => {
   it("keeps all selected gifts, combining size variants under their product", () => {
-    expect(idsDaSelecao("presentes")).toHaveLength(30);
+    expect(idsDaSelecao("presentes")).toHaveLength(29);
     expect(idsDaSelecao("presentes")).toContain("gid://shopify/Product/8488739209261");
     expect(idsDaSelecao("presentes")).toContain("gid://shopify/Product/15449550061613");
+  });
+  it("excludes Lata árvore de natal from all products and gifts without removing other tins", () => {
+    const removedId = "gid://shopify/Product/15447043538989";
+    const items = [removedId, "gid://shopify/Product/15449550061613", "gid://shopify/Product/15449731956781"].map((id) => ({ node: { id } }) as ShopifyProduct);
+    for (const category of ["", "presentes"]) {
+      expect(idsDaSelecao(category)).not.toContain(removedId);
+      expect(filtrarSelecao(items, category).map((item) => item.node.id)).toEqual(["gid://shopify/Product/15449550061613", "gid://shopify/Product/15449731956781"]);
+    }
   });
   it("deduplicates the small gift box listed twice", () => {
     expect(idsDaSelecao("embalagens")).toHaveLength(4);
