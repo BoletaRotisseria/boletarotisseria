@@ -10,4 +10,6 @@
 - [x] Ajustar o recesso: entregas até 18/12; retiradas até 23/12 e em 26, 27 e 28/12; pedidos durante as férias somente para 11/01 em diante.
 
 - [x] Criar a aba Presentes e Empório com os três grupos da planilha, conferir produtos reais e testar navegação e carrinho.
-- [ ] Seleção Presentes e Empório: aguardando identificação do SKU 1474 (Vidro Lemon pepper), fotos dos cadastros sem imagem e confirmação do preço da Lata árvore de natal (R$0 no Shopify).
+- [ ] Seleção Presentes e Empório: aguardando identificação do SKU 1474 (Vidro Lemon pepper) e fotos dos 24 cadastros sem imagem na loja.
+- [ ] Seleção Presentes e Empório: 8 produtos indisponíveis para compra na loja (Natal lata carro, Caixa vermelha veludo vinho, CAIXA VELUDO PANETONE GRANDE, Nossa Senhora de Fátima, Travessa Branca Cerâmica com Alça, Colher de coraçao, Tábua ardósia pequena, Sacola termica).
+- [ ] Publicar a prévia: o site oficial ainda não tem a seleção Presentes e Empório, a capa de Natal nem o calendário de recesso.
