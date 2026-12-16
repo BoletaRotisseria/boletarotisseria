@@ -47,6 +47,7 @@ const navItems: NavItem[] = [
           { label: "Sobremesas", path: "/rotisserie?categoria=sobremesas" },
         ],
       },
+      { label: "Presentes e Empório", path: "/presentes-emporio" },
       /*
       {
         label: "Empório",
@@ -67,7 +68,6 @@ const navItems: NavItem[] = [
     ],
   },
   { label: "Sobre Nós", path: "/cafe" },
-  { label: "Presentes e Empório", path: "/presentes-emporio" },
   { label: "Eventos", path: "/eventos" },
 ];
 
@@ -143,7 +143,7 @@ export function Header() {
 
   const desktopNav = (
     <nav className="hidden lg:flex items-center gap-0">
-      {navItems.filter((item) => item.path !== "/presentes-emporio").map((item) => (
+      {navItems.map((item) => (
         <div
           key={item.label}
           className="relative"
@@ -225,12 +225,6 @@ export function Header() {
 
   const rightIcons = (
     <>
-      <Link
-        to="/presentes-emporio"
-        className="hidden lg:block mr-2 px-2 py-2 text-[11px] font-sans font-semibold tracking-[0.1em] uppercase text-foreground hover:text-foreground/70 transition-colors"
-      >
-        Presentes e Empório
-      </Link>
       <div
         onMouseEnter={handleSearchEnter}
         onMouseLeave={handleSearchLeave}
