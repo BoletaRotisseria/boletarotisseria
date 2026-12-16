@@ -7,6 +7,11 @@ const categories = [
     description: "Aperitivos, pratos principais, massas, saladas e sobremesas.",
     path: "/rotisserie",
   },
+  {
+    title: "Presentes e Empório",
+    description: "Presentes, embalagens e sabores especiais da nossa seleção.",
+    path: "/presentes-emporio",
+  },
   /*
   {
     title: "Empório",

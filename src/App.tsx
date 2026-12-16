@@ -14,6 +14,7 @@ import BuscaPage from "./pages/BuscaPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import EmporioPage from "./pages/EmporioPage";
 import PresentesPage from "./pages/PresentesPage";
+import PresentesEmporioPage from "./pages/PresentesEmporioPage";
 import ToGoPage from "./pages/ToGoPage";
 import VinhosPage from "./pages/VinhosPage";
 import EventosPage from "./pages/EventosPage";
@@ -46,6 +47,7 @@ function AppContent() {
         <Route path="/menu" element={<MenuPage />} />
         <Route path="/emporio" element={<EmporioPage />} />
         <Route path="/presentes" element={<PresentesPage />} />
+        <Route path="/presentes-emporio" element={<PresentesEmporioPage />} />
         <Route path="/to-go" element={<ToGoPage />} />
         <Route path="/vinhos" element={<VinhosPage />} />
         <Route path="/eventos" element={<EventosPage />} />

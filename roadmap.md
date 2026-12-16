@@ -9,4 +9,5 @@
 - [x] Capa de Natal: trocar a foto da capa pela foto enviada pela cliente e voltar à original automaticamente na data escolhida.
 - [x] Ajustar o recesso: entregas até 18/12; retiradas até 23/12 e em 26, 27 e 28/12; pedidos durante as férias somente para 11/01 em diante.
 
-- [ ] Criar a aba Presentes e Empório com os três grupos da planilha, conferir produtos reais e testar navegação e carrinho.
+- [x] Criar a aba Presentes e Empório com os três grupos da planilha, conferir produtos reais e testar navegação e carrinho.
+- [ ] Seleção Presentes e Empório: aguardando identificação do SKU 1474 (Vidro Lemon pepper), fotos dos cadastros sem imagem e confirmação do preço da Lata árvore de natal (R$0 no Shopify).

@@ -2,3 +2,4 @@
 - Use shared mobile viewport-height classes for homepage sections and the layout content area; minimum heights allow long content to grow without clipping.
 - Validate delivery-tag requests against the authenticated order owner's verified email and use only Shopify-recorded delivery attributes, never client dates, to prevent unauthorized order changes.
 - Bling operations require server-validated administrators or internal service credentials; OAuth state is administrator-issued, signed and short-lived to prevent unauthorized reconnection.
+- Keep the spreadsheet-curated gift/emporium selection in src/lib/presentesEmporio.ts and fetch its explicit Shopify product IDs through the shared Storefront helper, excluding hidden products; untagged selected products must appear without broadening other catalog pages.
