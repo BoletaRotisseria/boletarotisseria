@@ -7,9 +7,9 @@
 - [ ] Validar pedidos reais: sessão indisponível para a conta solicitante; aguardando login na prévia. Os 12 testes de catálogo e regras de segurança passaram, mas não confirmam pagamento ou processamento real. Bling não possui credenciais configuradas.
 - [ ] Revisar os avisos críticos com análise atualizada do código salvo antes de publicar o Pão Sueco.
 - [x] Capa de Natal: trocar a foto da capa pela foto enviada pela cliente e voltar à original automaticamente na data escolhida.
-- [x] Ajustar o recesso: entregas até 18/12; retiradas até 23/12 e em 26, 27 e 28/12; pedidos durante as férias somente para 11/01 em diante.
+- [x] Ajustar o recesso: entregas até 18/12; retiradas até 23/12 e em 26, 27 e 28/12; pedidos bloqueados até 31/12 e reabertos em 01/01 somente para datas a partir de 11/01.
 
 - [x] Criar a aba Presentes e Empório com os três grupos da planilha, conferir produtos reais e testar navegação e carrinho.
 - [ ] Seleção Presentes e Empório: aguardando identificação do SKU 1474 (Vidro Lemon pepper) e fotos dos 24 cadastros sem imagem na loja.
 - [ ] Seleção Presentes e Empório: 8 produtos indisponíveis para compra na loja (Natal lata carro, Caixa vermelha veludo vinho, CAIXA VELUDO PANETONE GRANDE, Nossa Senhora de Fátima, Travessa Branca Cerâmica com Alça, Colher de coraçao, Tábua ardósia pequena, Sacola termica).
-- [ ] Publicar a prévia: o site oficial ainda não tem a seleção Presentes e Empório, a capa de Natal nem o calendário de recesso.
+- [ ] Publicar a prévia: o site oficial ainda não tem a seleção Presentes e Empório, a capa de Natal, o calendário de recesso nem o bloqueio de pedidos até 01/01.
