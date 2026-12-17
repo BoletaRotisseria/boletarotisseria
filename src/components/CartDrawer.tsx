@@ -13,7 +13,7 @@ import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 import { useCartStore } from "@/stores/cartStore";
 import { GIFT_WRAP_OPTIONS, GIFT_WRAP_VARIANT_IDS, buildGiftWrapCartItem } from "@/lib/giftWrap";
-import { fulfillmentHelpText, getFulfillmentSlots, getFulfillmentWindow, isFulfillmentDateDisabled } from "@/lib/fulfillmentAvailability";
+import { fulfillmentHelpText, getFulfillmentSlots, getFulfillmentWindow, isFulfillmentDateDisabled, pedidosEstaoBloqueados } from "@/lib/fulfillmentAvailability";
 
 function parseISODate(s: string | null): Date | null {
   if (!s) return null;
@@ -59,6 +59,7 @@ export function CartDrawer() {
 
   useEffect(() => { if (!isOpen) setStep(1); }, [isOpen]);
 
+  const pedidosBloqueados = pedidosEstaoBloqueados();
   const availabilityMethod = fulfillmentMethod ?? "entrega";
   const { minDate, maxDate, phase } = useMemo(() => getFulfillmentWindow(availabilityMethod), [availabilityMethod]);
 
@@ -72,6 +73,7 @@ export function CartDrawer() {
   }, [fulfillmentDate, minDate, maxDate, setFulfillmentDate]);
 
   const canCheckout =
+    !pedidosBloqueados &&
     visibleItems.length > 0 &&
     !!fulfillmentMethod &&
     isSelectedDateValid &&
@@ -131,6 +133,7 @@ export function CartDrawer() {
   );
 
   const proceedToCheckout = async () => {
+    if (pedidosEstaoBloqueados()) return;
     const extraAttrs: Array<{ key: string; value: string }> = [];
     const extraNote: string[] = [];
     if (isGift === "sim" && selectedGiftId) {
@@ -161,7 +164,7 @@ export function CartDrawer() {
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
-        <button className="relative p-2 text-foreground hover:text-foreground/70 transition-colors">
+        <button aria-label="Abrir carrinho" className="relative p-2 text-foreground hover:text-foreground/70 transition-colors">
           <ShoppingCart className="h-5 w-5" strokeWidth={2.75} />
           {totalItems > 0 && (
             <Badge className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs">
@@ -186,6 +189,13 @@ export function CartDrawer() {
             {totalItems === 0 ? "Seu carrinho está vazio" : `${totalItems} ${totalItems === 1 ? "item" : "itens"} no carrinho`}
           </SheetDescription>
         </SheetHeader>
+
+        {pedidosBloqueados && (
+          <div role="status" className="mt-4 rounded-md border border-primary/30 bg-primary/5 p-3 text-sm">
+            <p className="font-medium">Pedidos pausados até 31 de dezembro.</p>
+            <p className="mt-1 text-muted-foreground">Voltamos em 1º de janeiro, com entregas e retiradas a partir de 11 de janeiro.</p>
+          </div>
+        )}
 
         <div className="flex flex-col flex-1 pt-4 min-h-0">
           {visibleItems.length === 0 ? (
@@ -283,8 +293,8 @@ export function CartDrawer() {
                   <span className="font-serif text-lg">Total</span>
                   <span className="text-xl font-bold">{formatPrice(totalPrice)}</span>
                 </div>
-                <Button onClick={() => setStep(2)} className="w-full cta-text" size="lg" disabled={isGift === null}>
-                  Continuar
+                <Button onClick={() => setStep(2)} className="w-full cta-text" size="lg" disabled={isGift === null || pedidosBloqueados}>
+                  {pedidosBloqueados ? "Pedidos pausados" : "Continuar"}
                 </Button>
               </div>
             </>
@@ -369,7 +379,7 @@ export function CartDrawer() {
                   <span className="text-xl font-bold">{formatPrice(totalPrice)}</span>
                 </div>
                 <Button onClick={proceedToCheckout} className="w-full cta-text" size="lg" disabled={!canCheckout}>
-                  {isLoading || isSyncing ? (
+                  {pedidosBloqueados ? "Pedidos pausados" : isLoading || isSyncing ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
                     <>
@@ -378,7 +388,7 @@ export function CartDrawer() {
                     </>
                   )}
                 </Button>
-                {!canCheckout && (
+                {!canCheckout && !pedidosBloqueados && (
                   <p className="text-xs text-center text-muted-foreground">Selecione método, data e horário para continuar.</p>
                 )}
               </div>

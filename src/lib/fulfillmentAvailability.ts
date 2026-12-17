@@ -2,7 +2,12 @@ export const ULTIMA_ENTREGA_ANTES_DO_RECESSO = "2026-12-18";
 export const ULTIMA_RETIRADA_REGULAR_ANTES_DO_RECESSO = "2026-12-23";
 export const RETIRADAS_EXTRAS_ANTES_DO_RECESSO = ["2026-12-26", "2026-12-27", "2026-12-28"] as const;
 export const PRIMEIRA_DATA_APOS_O_RECESSO = "2027-01-11";
+export const REABERTURA_DOS_PEDIDOS = "2027-01-01T00:00:00-03:00";
 export const DIAS_DE_ANTECEDENCIA = 14;
+
+export function pedidosEstaoBloqueados(now: Date = new Date()): boolean {
+  return now.getTime() < Date.parse(REABERTURA_DOS_PEDIDOS);
+}
 
 const WEEKDAY_SLOTS = ["11h às 13h", "13h às 17h30"];
 const SATURDAY_SLOTS = ["11h às 13h"];
@@ -37,6 +42,24 @@ function dateKey(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
+function formatDayMonth(key: string): string {
+  return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long" }).format(parseLocalDate(key));
+}
+
+function joinNatural(values: string[]): string {
+  if (values.length <= 1) return values[0] ?? "";
+  return `${values.slice(0, -1).join(", ")} e ${values[values.length - 1]}`;
+}
+
+function formatExtraPickupDates(): string {
+  const dates = RETIRADAS_EXTRAS_ANTES_DO_RECESSO.map(parseLocalDate);
+  const first = dates[0];
+  const sameMonth = dates.every((date) => date.getMonth() === first.getMonth() && date.getFullYear() === first.getFullYear());
+  if (!sameMonth) return joinNatural(RETIRADAS_EXTRAS_ANTES_DO_RECESSO.map(formatDayMonth));
+  const month = new Intl.DateTimeFormat("pt-BR", { month: "long" }).format(first);
+  return `${joinNatural(dates.map((date) => String(date.getDate())))} de ${month}`;
+}
+
 function recessWindow(): FulfillmentWindow {
   const firstAfterRecess = parseLocalDate(PRIMEIRA_DATA_APOS_O_RECESSO);
   return {
@@ -56,8 +79,9 @@ export function getFulfillmentWindow(method: FulfillmentMethod, now: Date = new 
     return { minDate: tomorrow, maxDate: regularMaxDate, phase: "normal" };
   }
 
+  const lastExtraPickup = RETIRADAS_EXTRAS_ANTES_DO_RECESSO[RETIRADAS_EXTRAS_ANTES_DO_RECESSO.length - 1];
   const lastAvailableBeforeRecess = parseLocalDate(
-    method === "entrega" ? ULTIMA_ENTREGA_ANTES_DO_RECESSO : RETIRADAS_EXTRAS_ANTES_DO_RECESSO[2],
+    method === "entrega" ? ULTIMA_ENTREGA_ANTES_DO_RECESSO : lastExtraPickup,
   );
 
   if (tomorrow > lastAvailableBeforeRecess) return recessWindow();
@@ -104,13 +128,13 @@ export function getFulfillmentSlots(date: Date | null, method: FulfillmentMethod
 export function fulfillmentHelpText(phase: FulfillmentPhase, method: FulfillmentMethod): string {
   const methodLabel = method === "entrega" ? "entrega" : "retirada";
   if (phase === "recesso") {
-    return `Pedidos somente para ${methodLabel} a partir de 11 de janeiro. Domingo indisponível.`;
+    return `Pedidos somente para ${methodLabel} a partir de ${formatDayMonth(PRIMEIRA_DATA_APOS_O_RECESSO)}. Domingo indisponível.`;
   }
   if (phase === "antes-do-recesso" && method === "entrega") {
-    return "Entregas até 18 de dezembro. Domingo indisponível.";
+    return `Entregas até ${formatDayMonth(ULTIMA_ENTREGA_ANTES_DO_RECESSO)}. Domingo indisponível.`;
   }
   if (phase === "antes-do-recesso") {
-    return "Retiradas até 23 de dezembro e também nos dias 26, 27 e 28 de dezembro.";
+    return `Retiradas até ${formatDayMonth(ULTIMA_RETIRADA_REGULAR_ANTES_DO_RECESSO)} e também nos dias ${formatExtraPickupDates()}.`;
   }
-  return "A partir de amanhã, até 14 dias. Domingo indisponível.";
+  return `A partir de amanhã, até ${DIAS_DE_ANTECEDENCIA} dias. Domingo indisponível.`;
 }

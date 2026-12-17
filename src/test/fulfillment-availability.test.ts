@@ -8,6 +8,7 @@ import {
   getFulfillmentSlots,
   getFulfillmentWindow,
   isFulfillmentDateDisabled,
+  pedidosEstaoBloqueados,
 } from "@/lib/fulfillmentAvailability";
 
 function dateKey(date: Date): string {
@@ -16,6 +17,18 @@ function dateKey(date: Date): string {
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 }
+
+describe("bloqueio de pedidos na virada do ano", () => {
+  it("bloqueia a finalização até 31/12/2026", () => {
+    expect(pedidosEstaoBloqueados(new Date("2026-12-17T17:13:00-03:00"))).toBe(true);
+    expect(pedidosEstaoBloqueados(new Date("2026-12-31T23:59:59-03:00"))).toBe(true);
+  });
+
+  it("reabre os pedidos automaticamente em 01/01/2027", () => {
+    expect(pedidosEstaoBloqueados(new Date("2027-01-01T00:00:00-03:00"))).toBe(false);
+    expect(pedidosEstaoBloqueados(new Date("2027-01-01T00:00:01-03:00"))).toBe(false);
+  });
+});
 
 describe("disponibilidade de entrega e retirada no recesso", () => {
   it("permite entregas somente até 18/12/2026 antes das férias", () => {
